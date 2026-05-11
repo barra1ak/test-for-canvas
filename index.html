@@ -1,0 +1,314 @@
+<div id="ag-finance-module">
+<style>
+#ag-finance-module{
+  font-family:Arial, sans-serif;
+  background:#f3f6ef;
+  color:#243024;
+  padding:30px;
+}
+.ag-wrap{
+  max-width:1000px;
+  margin:auto;
+  background:white;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 12px 35px rgba(0,0,0,.12);
+}
+.ag-hero{
+  background:linear-gradient(135deg,#285c34,#82b64b);
+  color:white;
+  padding:38px;
+  text-align:center;
+}
+.ag-hero h1{margin:0;font-size:2.3rem;}
+.ag-hero p{font-size:1.1rem;margin-bottom:0;}
+.ag-body{padding:32px;}
+.ag-dashboard{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:25px;
+}
+.ag-stat{
+  background:#f4f8f1;
+  border:1px solid #dce8d2;
+  padding:18px;
+  border-radius:16px;
+  text-align:center;
+}
+.ag-stat strong{display:block;font-size:1.5rem;color:#285c34;}
+.ag-card{display:none;}
+.ag-card.active{display:block;}
+.ag-question{
+  font-size:1.45rem;
+  font-weight:bold;
+  margin-bottom:18px;
+}
+.ag-resources{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+.ag-resource{
+  background:#fff8e8;
+  border:1px solid #ead7a8;
+  border-radius:14px;
+  padding:15px;
+  cursor:pointer;
+}
+.ag-resource:hover{background:#fff1c9;}
+.ag-resource-content{
+  display:none;
+  background:#fffbef;
+  border-left:5px solid #c99a2e;
+  padding:15px;
+  margin:10px 0 20px;
+  border-radius:10px;
+}
+.ag-option{
+  background:#f1f5ef;
+  border:2px solid transparent;
+  padding:17px;
+  margin:12px 0;
+  border-radius:14px;
+  cursor:pointer;
+}
+.ag-option:hover{
+  border-color:#82b64b;
+}
+.ag-feedback{
+  display:none;
+  background:#edf7e8;
+  padding:18px;
+  border-radius:14px;
+  margin-top:20px;
+}
+.ag-btn{
+  display:none;
+  margin-top:18px;
+  background:#285c34;
+  color:white;
+  border:none;
+  border-radius:12px;
+  padding:14px 22px;
+  cursor:pointer;
+  font-size:1rem;
+}
+.ag-results{
+  background:#f4f8f1;
+  border-radius:18px;
+  padding:28px;
+}
+.ag-results h2{margin-top:0;}
+.ag-pill{
+  display:inline-block;
+  background:#285c34;
+  color:white;
+  padding:8px 14px;
+  border-radius:999px;
+  margin:5px 5px 5px 0;
+}
+@media(max-width:800px){
+  .ag-dashboard,.ag-resources{grid-template-columns:1fr;}
+  .ag-hero h1{font-size:1.8rem;}
+}
+</style>
+
+<div class="ag-wrap">
+  <div class="ag-hero">
+    <h1>Can You Survive the Season?</h1>
+    <p>An interactive ag finance decision lab for professionals new to agriculture.</p>
+  </div>
+
+  <div class="ag-body">
+
+    <div class="ag-dashboard">
+      <div class="ag-stat">Operating Budget <strong id="budget">$250,000</strong></div>
+      <div class="ag-stat">Risk Level <strong id="risk">Medium</strong></div>
+      <div class="ag-stat">Confidence <strong id="confidence">50%</strong></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="ag-card active">
+      <div class="ag-question">Fertilizer prices just jumped 20%. What should you do?</div>
+
+      <div class="ag-resources">
+        <div class="ag-resource" onclick="showResource(0)">What are input costs?</div>
+        <div class="ag-resource" onclick="showResource(1)">Why timing matters</div>
+        <div class="ag-resource" onclick="showResource(2)">Cash flow clue</div>
+      </div>
+
+      <div class="ag-resource-content" id="res0">
+        Input costs include seed, fertilizer, crop protection, fuel, labor, repairs, and equipment expenses. These costs hit before revenue arrives.
+      </div>
+      <div class="ag-resource-content" id="res1">
+        Buying early may protect against future increases, but it ties up cash. Waiting preserves cash but exposes the operation to more price risk.
+      </div>
+      <div class="ag-resource-content" id="res2">
+        You still need enough cash for labor, fuel, and harvest expenses later in the season.
+      </div>
+
+      <div class="ag-option" onclick="choose(this, 10, -35000, 'Lower', 20)">Lock in fertilizer now and adjust the budget.</div>
+      <div class="ag-option" onclick="choose(this, 5, -15000, 'Medium', 5)">Buy only part of what you need and wait on the rest.</div>
+      <div class="ag-option" onclick="choose(this, 1, 0, 'High', -10)">Do nothing and hope prices come back down.</div>
+
+      <div class="ag-feedback"></div>
+      <button class="ag-btn" onclick="nextStep()">Next Scenario</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="ag-card">
+      <div class="ag-question">Heavy rain delays planting. You’re losing time. What’s the smartest move?</div>
+
+      <div class="ag-resources">
+        <div class="ag-resource" onclick="showResource(3)">Planting window</div>
+        <div class="ag-resource" onclick="showResource(4)">Yield risk</div>
+        <div class="ag-resource" onclick="showResource(5)">Labor pressure</div>
+      </div>
+
+      <div class="ag-resource-content" id="res3">
+        Planting too late can reduce yield potential. In agriculture, a timing delay can become a financial problem quickly.
+      </div>
+      <div class="ag-resource-content" id="res4">
+        Yield drives revenue. Even a small reduction in yield can wipe out savings from cheaper decisions.
+      </div>
+      <div class="ag-resource-content" id="res5">
+        Delays often increase labor, fuel, and equipment pressure because more work has to happen in less time.
+      </div>
+
+      <div class="ag-option" onclick="choose(this, 10, -12000, 'Medium', 20)">Adjust labor and protect yield potential.</div>
+      <div class="ag-option" onclick="choose(this, 4, -5000, 'High', 0)">Cut spending wherever possible.</div>
+      <div class="ag-option" onclick="choose(this, 2, 8000, 'High', -15)">Switch to the cheapest seed option.</div>
+
+      <div class="ag-feedback"></div>
+      <button class="ag-btn" onclick="nextStep()">Next Scenario</button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="ag-card">
+      <div class="ag-question">Corn prices rise before harvest. What should you do?</div>
+
+      <div class="ag-resources">
+        <div class="ag-resource" onclick="showResource(6)">Commodity price basics</div>
+        <div class="ag-resource" onclick="showResource(7)">Hedging clue</div>
+        <div class="ag-resource" onclick="showResource(8)">Storage costs</div>
+      </div>
+
+      <div class="ag-resource-content" id="res6">
+        Commodity prices can move quickly because of weather, global supply, demand, exports, and market speculation.
+      </div>
+      <div class="ag-resource-content" id="res7">
+        Locking in part of the crop can reduce risk while still leaving upside if prices continue to improve.
+      </div>
+      <div class="ag-resource-content" id="res8">
+        Holding grain may create opportunity, but storage, shrink, interest, and quality risk all affect profitability.
+      </div>
+
+      <div class="ag-option" onclick="choose(this, 10, 42000, 'Lower', 20)">Lock in pricing for part of the crop.</div>
+      <div class="ag-option" onclick="choose(this, 5, 25000, 'Medium', 5)">Sell everything immediately.</div>
+      <div class="ag-option" onclick="choose(this, 2, 0, 'High', -10)">Hold everything and hope prices climb.</div>
+
+      <div class="ag-feedback"></div>
+      <button class="ag-btn" onclick="finishModule()">Finish Module</button>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="ag-card">
+      <div class="ag-results">
+        <h2>Season Complete</h2>
+        <p><strong>Your final budget:</strong> <span id="finalBudget"></span></p>
+        <p><strong>Decision score:</strong> <span id="finalScore"></span>/30</p>
+        <p id="finalMessage"></p>
+
+        <h3>Key Takeaways</h3>
+        <span class="ag-pill">Cash flow matters</span>
+        <span class="ag-pill">Timing creates risk</span>
+        <span class="ag-pill">Margins are fragile</span>
+        <span class="ag-pill">Markets change fast</span>
+        <span class="ag-pill">Smart decisions balance upside and protection</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let step = 0;
+let score = 0;
+let budget = 250000;
+let confidence = 50;
+const cards = document.querySelectorAll("#ag-finance-module .ag-card");
+
+function showResource(id){
+  const el = document.getElementById("res"+id);
+  el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function choose(el, points, budgetChange, risk, confidenceChange){
+  const parent = el.closest(".ag-card");
+  if(parent.dataset.done) return;
+  parent.dataset.done = "true";
+
+  score += points;
+  budget += budgetChange;
+  confidence += confidenceChange;
+
+  if(confidence > 100) confidence = 100;
+  if(confidence < 0) confidence = 0;
+
+  document.getElementById("budget").innerText = "$" + budget.toLocaleString();
+  document.getElementById("risk").innerText = risk;
+  document.getElementById("confidence").innerText = confidence + "%";
+
+  el.style.borderColor = "#285c34";
+  el.style.background = "#e5f2df";
+
+  const feedback = parent.querySelector(".ag-feedback");
+  const btn = parent.querySelector(".ag-btn");
+
+  if(points >= 9){
+    feedback.innerHTML = "<strong>Strong decision.</strong><br>You balanced risk, timing, and financial impact.";
+  } else if(points >= 5){
+    feedback.innerHTML = "<strong>Decent decision.</strong><br>This may work, but it leaves some financial exposure.";
+  } else {
+    feedback.innerHTML = "<strong>Risky decision.</strong><br>This choice may protect short-term cash but increase long-term financial risk.";
+  }
+
+  feedback.style.display = "block";
+  btn.style.display = "inline-block";
+
+  parent.querySelectorAll(".ag-option").forEach(o=>{
+    o.style.pointerEvents = "none";
+    if(o !== el) o.style.opacity = ".55";
+  });
+}
+
+function nextStep(){
+  cards[step].classList.remove("active");
+  step++;
+  cards[step].classList.add("active");
+  window.scrollTo({top:document.getElementById("ag-finance-module").offsetTop, behavior:"smooth"});
+}
+
+function finishModule(){
+  cards[step].classList.remove("active");
+  step++;
+  cards[step].classList.add("active");
+
+  document.getElementById("finalBudget").innerText = "$" + budget.toLocaleString();
+  document.getElementById("finalScore").innerText = score;
+
+  let msg = "";
+  if(score >= 25){
+    msg = "Excellent work. You made disciplined decisions that protected profitability while managing uncertainty.";
+  } else if(score >= 15){
+    msg = "You made it through the season, but some choices increased your financial exposure.";
+  } else {
+    msg = "This was a tough season. The lesson: in agriculture, timing, risk, and cash flow are deeply connected.";
+  }
+
+  document.getElementById("finalMessage").innerText = msg;
+}
+</script>
+</div>
